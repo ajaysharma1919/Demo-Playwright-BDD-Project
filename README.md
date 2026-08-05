@@ -102,4 +102,4 @@ This framework utilizes Cucumber's native reporting engine to generate comprehen
 *Note: If any test scenario fails, the framework automatically captures a full-page screenshot of the browser state at the moment of failure and embeds it directly into this HTML report for fast debugging.*
 
 ### Sample Report
-![Cucumber Execution Report](C:\Users\Hp\eclipse-workspace\playwright-bdd-framework\report-screenshot.jpeg)
+![Cucumber Execution Report](.\report-screenshot.jpeg)
