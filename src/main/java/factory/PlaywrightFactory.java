@@ -10,9 +10,17 @@ public class PlaywrightFactory {
 
     public static Page initBrowser(String browserName) {
         tlPlaywright.set(Playwright.create());
+        
+        // Read the "headless" property from Maven execution. Default to "true" for CI.
+        String headlessProperty = System.getProperty("headless", "true");
+        boolean isHeadless = Boolean.parseBoolean(headlessProperty);
+
         if (browserName.equalsIgnoreCase("chromium")) {
-            tlBrowser.set(getPlaywright().chromium().launch(new BrowserType.LaunchOptions().setHeadless(false)));
+            tlBrowser.set(getPlaywright().chromium().launch(
+                new BrowserType.LaunchOptions().setHeadless(isHeadless)
+            ));
         }
+        
         tlBrowserContext.set(getBrowser().newContext());
         tlPage.set(getBrowserContext().newPage());
         return getPage();
